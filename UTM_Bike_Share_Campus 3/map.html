@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Explore the UTM Bike Share pilot prototype. Check bikes and return docks before you travel.">
+  <title>Map and search | UTM Bike Share</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <script src="assets/display.js"></script>
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+  <link rel="stylesheet" href="assets/campus/campus.css">
+  <link rel="stylesheet" href="assets/campus/walk.css">
+  <script defer src="assets/campus/campus-data.js"></script>
+  <script defer src="assets/campus/walk-world.js"></script>
+  <script defer src="assets/campus/bike-share.js"></script>
+  <script defer src="assets/campus/paper-map.js"></script>
+  <script defer src="assets/campus/walk-illustration.js"></script>
+  <script defer src="assets/campus/walk.js"></script>
+  <script defer src="assets/campus/app.js"></script>
+  <script defer src="assets/campus/map-music.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="index.html"><img src="assets/mark.svg" width="41" height="41" alt="">UTM Bike Share</a>
+    <nav class="desktop-nav" aria-label="Primary"><ul class="nav-items"><li><a href="index.html">Home</a></li><li><a href="plan.html">Plan a trip</a></li><li><a href="map.html" aria-current="page">Map &amp; search</a></li><li><a href="account.html">Account &amp; help</a></li><li><a href="about.html">About</a></li></ul></nav>
+    <button class="display-link" id="display-trigger" type="button" aria-haspopup="dialog" aria-controls="display-dialog" hidden><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2m10-10h-2M4 12H2m17-7-1.5 1.5m-11 11L5 19m14 0-1.5-1.5m-11-11L5 5"/></svg> Display</button>
+    <a class="display-link" id="display-fallback" href="account.html#display"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2m10-10h-2M4 12H2m17-7-1.5 1.5m-11 11L5 19m14 0-1.5-1.5m-11-11L5 5"/></svg> Display</a>
+  </div>
+</header>
+<nav class="mobile-nav" aria-label="Primary"><ul class="nav-items"><li><a href="index.html" aria-label="Home"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7v10H3zM9 20v-6h6v6"/></svg>Home</a></li><li><a href="plan.html" aria-label="Plan a trip"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="m5.5 17.5 4.5-7h5l3.5 7M10 10.5l2.6 7h-7.1m4.5-7 1-3H8m7 0h3.5"/></svg>Plan a trip</a></li><li><a href="map.html" aria-current="page" aria-label="Map &amp; search"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/></svg>Map</a></li><li><a href="account.html" aria-label="Account &amp; help"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Account</a></li><li><a href="about.html" aria-label="About the project"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 4h6c2 0 3 1 3 3v14c0-2-1-3-3-3H3zM21 4h-6c-2 0-3 1-3 3v14c0-2 1-3 3-3h6z"/></svg>About</a></li></ul></nav>
+<main id="main" class="wrap page-end" tabindex="-1">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol class="crumb-list"><li><a href="index.html">Home</a></li><li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg><span aria-current="page">Map and search</span></li></ol></nav>
+  
+<div class="page-intro"><h1>Map and search</h1><p>Find the two proposed bike-share stations, or try borrowing and returning a bike in the campus demo.</p></div>
+<form class="search-form" action="search.html" method="get" role="search">
+      <input type="hidden" name="theme" data-display-query disabled>
+      <label for="station-search">Find a station or campus destination</label>
+      <div class="search-row">
+        <input type="search" name="q" id="station-search" placeholder="For example, UTM" maxlength="80">
+        <button class="button button-primary" type="submit"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.5 15.5 4.6 4.6"/></svg> Search</button>
+      </div>
+    </form>
+<div class="map-split">
+  <section class="panel" id="bike-share-demo" aria-labelledby="station-map-heading">
+    <h2 id="station-map-heading">Station map</h2><figure class="map-figure"><img src="assets/stations.svg" width="760" height="480"
+  alt="Schematic route from the nearby residential pickup hub on the left to the UTM return hub on the right.">
+  <figcaption>Illustrative route and station locations</figcaption></figure>
+    <div class="actions campus-actions">
+      <button class="button button-primary" id="enter-game" type="button">Play bike-share demo</button>
+      <a class="button compact" href="#campus-explorer">Explore campus buildings</a>
+      <button type="button" class="button compact music-toggle" data-music-toggle aria-label="Map music" aria-pressed="false" title="Play map music" hidden><svg class="icon music-note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18V5l11-2v13M9 18a3 2 0 1 1-6 0 3 2 0 1 1 6 0Zm11-2a3 2 0 1 1-6 0 3 2 0 1 1 6 0Z"/></svg><svg class="icon music-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M9 5v14M15 5v14"/></svg><span>Music</span></button>
+      <span class="sr-only" data-music-status role="status"></span>
+    </div>
+    <p class="small" id="demo-status" role="status">Start on foot near the residential pickup station.</p>
+  </section>
+  <section class="stack" aria-labelledby="station-list-heading" id="station-details">
+    <h2 id="station-list-heading">Station details</h2>
+    <article class="panel" id="nearby-hub"><div class="emblem"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="m5.5 17.5 4.5-7h5l3.5 7M10 10.5l2.6 7h-7.1m4.5-7 1-3H8m7 0h3.5"/></svg></div><h3>Nearby residential hub</h3><p>Pickup station with <strong id="pickup-count">3 bikes available</strong> in the demo.</p></article>
+    <article class="panel" id="utm-hub"><div class="emblem"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 20h18M6 20v-8a3 3 0 0 1 6 0v8m0 0v-8a3 3 0 0 1 6 0v8M5 5h14m-7-2v4"/></svg></div><h3>UTM campus hub</h3><p>Return station with <strong id="return-count">2 open return docks</strong> in the demo.</p></article>
+    <button class="button compact reset-demo" id="reset-demo" type="button" hidden>Reset demo</button>
+    <div class="actions"><a class="button compact" href="plan.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="5" cy="18" r="2"/><circle cx="19" cy="5" r="2"/><path d="M7 18h7a3 3 0 0 0 0-6h-3a3.5 3.5 0 1 1 0-7h6"/></svg>Open trip planner</a><a class="text-link" href="updates.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 11c0-4-2-7-6-7s-6 3-6 7c0 3-2 4-2 6h16c0-2-2-3-2-6Zm-8 9a2 2 0 0 0 4 0"/></svg>View service updates</a></div>
+  </section>
+</div>
+<section class="campus-explorer" id="campus-explorer" aria-labelledby="campus-explorer-title">
+    <h2 id="campus-explorer-title">Explore the campus</h2>
+    <p>Find a building or select a bike station on the interactive map.</p>
+    <section class="explorer" aria-label="Explore UTM" id="explorer">
+      <div class="map-shell">
+        <div class="map-toolbar">
+          <h2>Campus map</h2>
+          <div class="map-tools">
+            <div class="view-tabs" role="group" aria-label="Map view">
+              <button type="button" id="view-paper" aria-pressed="true">Paper</button>
+              <button type="button" id="view-plan" aria-pressed="false">Plan</button>
+            </div>
+            <button type="button" id="toggle-labels" class="plain-icon" aria-pressed="true" title="Building labels" aria-label="Building labels"><span class="tag-icon icon" aria-hidden="true"></span></button>
+          </div>
+        </div>
+        <div class="map-stage" id="map-stage">
+          <canvas id="paper-canvas" tabindex="0" aria-label="Interactive paper map of UTM" aria-describedby="map-instructions"></canvas>
+          <div id="markers" class="map-markers"></div>
+          <div class="compass" aria-hidden="true"><span>N</span><i></i></div>
+          <div class="map-controls" role="group" aria-label="Zoom and position">
+            <button class="map-control" type="button" id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button>
+            <button class="map-control" type="button" id="zoom-out" aria-label="Zoom out" title="Zoom out">−</button>
+            <button class="map-control reset-control" type="button" id="map-reset" aria-label="Reset map view" title="Reset map view"><span class="reset-icon icon" aria-hidden="true"></span></button>
+          </div>
+          <p class="map-instructions" id="map-instructions">Drag to move · Scroll to zoom</p>
+          <span class="keyboard-hint">Arrow keys move the map. Plus and minus zoom. Select buildings in the directory.</span>
+        </div>
+      </div>
+
+      <aside class="directory" id="directory" aria-labelledby="directory-title">
+        <div class="directory-top">
+          <div class="directory-heading"><h2 id="directory-title">Buildings</h2><span id="building-count" aria-live="polite">28</span></div>
+          <label class="search">
+            <span class="search-icon icon" aria-hidden="true"></span>
+            <input type="search" id="building-search" aria-label="Search buildings" placeholder="Search by name or code" autocomplete="off">
+          </label>
+          <div class="filters" role="group" aria-label="Building categories">
+            <button type="button" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" data-filter="academic" aria-pressed="false">Academic</button>
+            <button type="button" data-filter="campus" aria-pressed="false">Campus</button>
+            <button type="button" data-filter="residence" aria-pressed="false">Housing</button>
+          </div>
+        </div>
+
+        <div class="directory-body">
+          <section id="building-detail" class="building-detail" aria-label="Selected building"></section>
+          <ul id="building-list" class="building-list" aria-label="Building directory"></ul>
+          <p class="empty-search" hidden id="empty-search">No matching buildings. Try a shorter name or code.</p>
+        </div>
+      </aside>
+    </section>
+
+    <div class="campus-footnote">
+      <p>Paper interpretation based on campus maps and exterior references. Shapes and colours are approximate.</p>
+      <div class="actions"><button type="button" class="button compact" id="open-sources">Map sources</button><a id="official-map" href="https://www.utm.utoronto.ca/visitors/maps-and-directions" target="_blank" rel="noopener noreferrer">Official UTM campus map</a></div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div><strong>UTM Bike Share</strong><p class="small">CCT 333 student prototype</p></div>
+    <nav aria-label="Footer"><ul class="footer-nav">
+     <li><a href="about.html">About the project</a></li>
+     <li><a href="updates.html">Service updates</a></li>
+     <li><a href="account.html#help-heading">Help and support</a></li>
+    </ul></nav>
+  </div>
+</footer>
+<dialog class="display-dialog" id="display-dialog" aria-labelledby="display-title" aria-describedby="display-intro">
+  <h2 id="display-title">Display settings</h2>
+  <p id="display-intro">Choose a colour theme. Changes apply immediately.</p>
+  <fieldset class="fieldset theme-options" data-display-options disabled>
+      <legend>Colour theme</legend><div class="theme-grid"><div class="theme-option">
+          <input type="radio" class="sr-only" name="dialog-theme" id="dialog-theme-cream" value="cream" data-display-theme checked>
+          <label for="dialog-theme-cream">
+            <span class="theme-swatch swatch-cream" aria-hidden="true"></span>
+            <span class="theme-option-copy"><strong>Cream</strong><span>Warm off-white</span></span>
+            <span class="theme-check"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/></svg></span>
+          </label>
+        </div><div class="theme-option">
+          <input type="radio" class="sr-only" name="dialog-theme" id="dialog-theme-paper" value="paper" data-display-theme>
+          <label for="dialog-theme-paper">
+            <span class="theme-swatch swatch-paper" aria-hidden="true"></span>
+            <span class="theme-option-copy"><strong>Paper</strong><span>Bright white</span></span>
+            <span class="theme-check"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/></svg></span>
+          </label>
+        </div><div class="theme-option">
+          <input type="radio" class="sr-only" name="dialog-theme" id="dialog-theme-night" value="night" data-display-theme>
+          <label for="dialog-theme-night">
+            <span class="theme-swatch swatch-night" aria-hidden="true"></span>
+            <span class="theme-option-copy"><strong>Night</strong><span>Dark green</span></span>
+            <span class="theme-check"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/></svg></span>
+          </label>
+        </div></div>
+    </fieldset>
+  <form method="dialog" class="display-actions"><button class="button button-primary" type="submit">Done</button></form>
+</dialog>
+  <dialog id="sources-dialog" class="sources-dialog" aria-labelledby="sources-title">
+    <div class="dialog-head">
+      <h2 id="sources-title">Map & exterior sources</h2>
+      <form method="dialog"><button type="submit" class="close-button" aria-label="Close sources">×</button></form>
+    </div>
+    <div class="dialog-content">
+      <p>The roads, ponds and building groups were redrawn from the supplied satellite and street maps and checked against UTM’s 2026 campus map. Façades use approximate colours from university, architect and municipal references.</p>
+      <div class="map-refs" id="map-refs"></div>
+      <h3>Building references</h3>
+      <ul id="exterior-refs" class="exterior-refs"></ul>
+    </div>
+  </dialog>
+
+  <section class="campus-game" id="campus-game" aria-labelledby="walk-title" hidden>
+    <canvas id="walk-canvas" tabindex="0" aria-label="Interactive UTM campus" aria-describedby="walk-controls"></canvas>
+    <header class="walk-header">
+      <button type="button" class="walk-back" id="exit-game"><span aria-hidden="true">‹</span><span>Campus map</span></button>
+      <div class="walk-heading"><h2 id="walk-title">Campus explorer</h2><p id="walk-location">University of Toronto Mississauga</p></div>
+      <button type="button" class="walk-journal" id="open-journal"><span class="journal-icon" aria-hidden="true">✦</span><span>Stamps</span><b id="stamp-count" aria-live="polite">0/5</b></button>
+    </header>
+    <aside class="walk-guide">
+      <div class="walk-target" id="walk-target"><span class="walk-bearing" aria-hidden="true"></span><div><small id="walk-objective">Next stop</small><strong id="walk-target-name"></strong></div></div>
+      <canvas id="walk-minimap" width="174" height="159" aria-hidden="true"></canvas>
+    </aside>
+    <div class="ride-panel" aria-label="Bike-share status">
+      <p id="ride-status" role="status"></p>
+      <button type="button" class="button compact" id="ride-route">Go to pickup hub</button>
+    </div>
+    <div class="walk-doorways" id="walk-doorways"></div>
+    <button type="button" class="button compact music-toggle walk-music" data-music-toggle aria-label="Map music" aria-pressed="false" title="Play map music" hidden><svg class="icon music-note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18V5l11-2v13M9 18a3 2 0 1 1-6 0 3 2 0 1 1 6 0Zm11-2a3 2 0 1 1-6 0 3 2 0 1 1 6 0Z"/></svg><svg class="icon music-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M9 5v14M15 5v14"/></svg></button>
+    <span class="sr-only" data-music-status role="status"></span>
+    <div class="walk-bottom">
+      <p id="walk-controls" class="walk-hint">WASD or arrow keys to walk · E to interact</p>
+      <div class="walk-pad" role="group" aria-label="Movement">
+        <button type="button" data-motion="up" aria-label="Walk up">▲</button>
+        <button type="button" data-motion="left" aria-label="Walk left">◀</button>
+        <button type="button" data-motion="down" aria-label="Walk down">▼</button>
+        <button type="button" data-motion="right" aria-label="Walk right">▶</button>
+      </div>
+      <p id="walk-message" class="walk-message" role="status" hidden></p>
+      <button type="button" id="walk-action" class="walk-action" hidden><kbd aria-hidden="true">E</kbd><span id="walk-action-text"></span></button>
+    </div>
+
+    <dialog id="walk-journal-dialog" class="walk-dialog" aria-labelledby="walk-journal-title">
+      <div class="dialog-head">
+        <h2 id="walk-journal-title">Campus stamp book</h2>
+        <form method="dialog"><button class="close-button" aria-label="Close" type="submit">×</button></form>
+      </div>
+      <div class="dialog-content">
+        <p id="walk-journal-intro">Walk to the flagged entrances and find a stamp inside each paper room.</p>
+        <ul id="stamp-list" class="stamp-list"></ul>
+        <p class="walk-note">The interiors are imagined paper scenes. The exterior colours follow the references in the campus map.</p>
+      </div>
+    </dialog>
+
+    <dialog id="walk-building-dialog" class="walk-dialog" aria-labelledby="walk-building-name">
+      <div class="dialog-head">
+        <h2 id="walk-building-name"></h2>
+        <form method="dialog"><button class="close-button" aria-label="Close" type="submit">×</button></form>
+      </div>
+      <div class="dialog-content">
+        <p id="walk-building-copy"></p>
+        <div id="walk-building-colors" class="swatches"></div>
+        <a id="walk-building-source" target="_blank" rel="noopener noreferrer">Exterior reference</a>
+      </div>
+    </dialog>
+  </section>
+  <audio id="map-music" src="assets/audio/quiet-paths.mp3" preload="none" loop></audio>
+</body>
+</html>
